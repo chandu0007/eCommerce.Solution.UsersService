@@ -3,7 +3,6 @@ using eCommerce.Core;
 using eCommerce.Core.Mappers;
 using eCommerce.Infrastructure;
 using System.Text.Json.Serialization;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add Infrasctrcure services
@@ -14,7 +13,8 @@ builder.Services.AddCore();
 builder.Services.AddControllers().AddJsonOptions(options => {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());});
 builder.Services.AddAutoMapper(typeof(ApplicationUserMappingProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(RegisterRequestMappingProfile).Assembly);
+
+
 var app = builder.Build();
 
 app.UseExceptionHandlingMiddleware();
