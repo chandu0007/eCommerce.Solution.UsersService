@@ -2,6 +2,7 @@
 using eCommerce.Core.Services;
 using Microsoft.Extensions.DependencyInjection;
 using FluentValidation;
+using eCommerce.Core.Validators;
 namespace eCommerce.Core;
 public static class DependencyInjection
 {
@@ -9,7 +10,7 @@ public static class DependencyInjection
     {
         services.AddTransient<IUsersService, UsersService>();
         // Yet To create
-        services.AddValidatorsFromAssemblyContaining<>();
+        services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
         //Core services often include data access,caching and other low level components
         return services;
     }
